@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <title>山車押し</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%231c1426%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2710%27%20width%3D%2714%27%20height%3D%2718%27%20rx%3D%273%27%20fill%3D%27%23c9372c%27%2F%3E%3Crect%20x%3D%2711%27%20y%3D%2713%27%20width%3D%2710%27%20height%3D%2711%27%20rx%3D%272%27%20fill%3D%27%23f0b43c%27%2F%3E%3Crect%20x%3D%277%27%20y%3D%274%27%20width%3D%2718%27%20height%3D%273%27%20fill%3D%27%23d9392e%27%2F%3E%3C%2Fsvg%3E">
+    <link rel="stylesheet" href="./ui/styles.css">
+    <link rel="stylesheet" href="./ui/lobby.css">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <div class="stage" id="stage">
+        <div class="view" id="view">
+          <canvas id="game" width="844" height="390" aria-label="山車押しの画面です。画面の下を指で押して、山車を進めて遊びます。"></canvas>
+          <button type="button" class="btn-mute" id="btn-mute" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M4.2 9.15h3.1L12 5.4v13.2l-4.7-3.75H4.2V9.15z"/>
+              <g class="icon-waves">
+                <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M14.35 8.55a4.7 4.7 0 0 1 0 6.9"/>
+                <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M16.85 6.35a7.7 7.7 0 0 1 0 11.3"/>
+              </g>
+              <path class="icon-slash" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" d="M15.05 8.15l6.35 7.7"/>
+            </svg>
+          </button>
+          <section class="panel" id="screen-title" hidden></section>
+          <section class="panel" id="screen-solo" hidden></section>
+          <section class="panel" id="screen-how" hidden></section>
+          <section class="panel panel-result" id="screen-result" hidden></section>
+          <section class="panel" id="screen-abort" hidden></section>
+          <section class="panel" id="screen-nonet" hidden></section>
+          <div id="lobby"></div>
+          <div class="portrait" id="portrait" hidden></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./play.mjs"></script>
+  </body>
+</html>
