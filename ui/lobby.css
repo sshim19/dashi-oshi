@@ -1,0 +1,159 @@
+/* つなぐ画面（lobby/lobby.mjs）。index.html の <div id="lobby"></div> の中だけを飾る。
+   基準は 844×390（論理座標）。--u が 1 のとき 1 = 1px。画面が違えば全体が比例して拡縮する。
+   キー 56×52 以上、ボタン 44×44 以上（DESIGN §3, §10.8）。 */
+
+.lb-root {
+  --u: min(calc(100vw / 844), calc(100vh / 390));
+  --lb-paper: #f4ecd9;
+  --lb-paper-2: #ebdfc4;
+  --lb-ink: #2b2118;
+  --lb-ink-soft: #6b5a48;
+  --lb-red: #b5452f;
+  --lb-green: #4f6b4a;
+  --lb-line: #cdbb98;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: block;
+  background: var(--lb-paper);
+  color: var(--lb-ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.4;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+.lb-root[hidden] { display: none; }
+.lb-root *, .lb-root *::before, .lb-root *::after { box-sizing: border-box; }
+
+.lb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--u) * 12);
+}
+
+.lb-panel {
+  width: 100%;
+  max-width: calc(var(--u) * 820);
+  height: 100%;
+  max-height: calc(var(--u) * 366);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 12) calc(var(--u) * 18);
+  background: var(--lb-paper-2);
+  border: calc(var(--u) * 2) solid var(--lb-line);
+  border-radius: calc(var(--u) * 14);
+}
+
+/* 見出し行 */
+.lb-head { display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: max(44px, calc(var(--u) * 44)); }
+.lb-title { margin: 0; font-size: calc(var(--u) * 22); font-weight: 700; letter-spacing: .04em; }
+
+/* ボタン */
+.lb-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: var(--lb-ink);
+  background: #fffaf0;
+  border: calc(var(--u) * 2) solid var(--lb-line);
+  border-radius: calc(var(--u) * 10);
+  min-width: max(44px, calc(var(--u) * 56));
+  min-height: max(44px, calc(var(--u) * 52));
+  padding: 0 calc(var(--u) * 14);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.lb-btn:active:not(:disabled) { background: #f0e2c4; transform: translateY(calc(var(--u) * 1)); }
+.lb-btn:focus-visible { outline: calc(var(--u) * 3) solid var(--lb-red); outline-offset: calc(var(--u) * 2); }
+.lb-btn:disabled { opacity: .38; cursor: default; }
+.lb-back { min-width: max(44px, calc(var(--u) * 76)); min-height: max(44px, calc(var(--u) * 44)); font-size: calc(var(--u) * 15); }
+.lb-sub { font-size: calc(var(--u) * 16); }
+.lb-go { background: var(--lb-red); border-color: #8f3321; color: #fffaf0; font-weight: 700; font-size: calc(var(--u) * 18); }
+.lb-go:active:not(:disabled) { background: #9a3825; }
+
+/* メニュー */
+.lb-menu { justify-content: flex-start; }
+.lb-choices { flex: 1; display: flex; gap: calc(var(--u) * 18); align-items: stretch; padding: calc(var(--u) * 8) 0 calc(var(--u) * 6); }
+.lb-big { flex: 1; font-size: calc(var(--u) * 26); font-weight: 700; letter-spacing: .06em; border-radius: calc(var(--u) * 16); }
+
+/* 2列（左: 合言葉、右: QR や五十音） */
+.lb-cols { flex: 1; display: flex; gap: calc(var(--u) * 18); min-height: 0; }
+.lb-col { display: flex; flex-direction: column; gap: calc(var(--u) * 10); min-width: 0; }
+.lb-col:first-child { flex: 1.1; }
+.lb-side, .lb-padwrap { flex: 1; align-items: center; justify-content: center; }
+.lb-label { font-size: calc(var(--u) * 14); color: var(--lb-ink-soft); }
+
+/* 合言葉 4文字 */
+.lb-code { display: flex; gap: calc(var(--u) * 8); }
+.lb-tile {
+  flex: 1;
+  max-width: calc(var(--u) * 84);
+  height: calc(var(--u) * 88);
+  display: flex; align-items: center; justify-content: center;
+  background: #fffaf0;
+  border: calc(var(--u) * 2) solid var(--lb-line);
+  border-radius: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 52);
+  font-weight: 700;
+  line-height: 1;
+}
+.lb-slot { border-style: dashed; color: var(--lb-ink); }
+.lb-slot.lb-filled { border-style: solid; border-color: var(--lb-ink-soft); }
+
+.lb-status { margin: 0; font-size: calc(var(--u) * 18); }
+.lb-wait::after {
+  content: "";
+  display: inline-block;
+  width: calc(var(--u) * 10); height: calc(var(--u) * 10);
+  margin-left: calc(var(--u) * 10);
+  border-radius: 50%;
+  background: var(--lb-red);
+  animation: lb-pulse 1.2s ease-in-out infinite;
+  vertical-align: middle;
+}
+@keyframes lb-pulse { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .lb-wait::after { animation: none; opacity: .8; } }
+
+/* QR */
+.lb-qr { width: calc(var(--u) * 168); height: calc(var(--u) * 168); padding: calc(var(--u) * 4); background: #fff; border-radius: calc(var(--u) * 8); border: calc(var(--u) * 2) solid var(--lb-line); }
+.lb-qr-svg { display: block; width: 100%; height: 100%; }
+.lb-qr-label { margin-top: calc(var(--u) * -4); }
+.lb-actions { display: flex; gap: calc(var(--u) * 10); flex-wrap: wrap; justify-content: center; }
+
+/* 五十音パッド（6列×4行、キー 56×52 以上） */
+.lb-pad { display: grid; grid-template-columns: repeat(6, max(44px, calc(var(--u) * 58))); grid-auto-rows: max(44px, calc(var(--u) * 54)); gap: calc(var(--u) * 6); }
+.lb-key { min-width: max(44px, calc(var(--u) * 56)); min-height: max(44px, calc(var(--u) * 52)); width: 100%; height: 100%; padding: 0; font-size: calc(var(--u) * 26); font-weight: 600; }
+.lb-aux { display: flex; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 4); }
+.lb-aux .lb-btn { flex: 1; min-height: max(44px, calc(var(--u) * 52)); }
+.lb-aux .lb-go { flex: 1.4; }
+
+/* 中央に文を出す画面 */
+.lb-center { align-items: center; justify-content: center; text-align: center; gap: calc(var(--u) * 20); }
+.lb-big-text { font-size: calc(var(--u) * 26); font-weight: 700; }
+.lb-ok { color: var(--lb-green); }
+.lb-fail-text { max-width: calc(var(--u) * 640); font-size: calc(var(--u) * 19); line-height: 1.7; text-align: left; }
+.lb-fail-actions { margin-top: calc(var(--u) * 4); }
+.lb-fail-actions .lb-btn { min-width: calc(var(--u) * 150); }
+
+
+/* 小さい画面（例: 667×375）でもボタンを 44px 以上に保ち、盤面がはみ出さないよう詰める */
+@media (max-width: 700px), (max-height: 400px) {
+  .lb { padding: calc(var(--u) * 6); }
+  .lb-panel {
+    padding: calc(var(--u) * 8) calc(var(--u) * 12);
+    gap: calc(var(--u) * 6);
+    max-height: none;
+  }
+  .lb-tile { height: calc(var(--u) * 72); font-size: calc(var(--u) * 44); }
+  .lb-qr { width: calc(var(--u) * 132); height: calc(var(--u) * 132); }
+  .lb-pad { gap: 4px; }
+  .lb-cols { gap: calc(var(--u) * 10); }
+}
